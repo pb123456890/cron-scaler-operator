@@ -1,0 +1,16 @@
+apiVersion: api.scaler.com/v1alpha1
+kind: Scaler
+metadata:
+  labels:
+    app.kubernetes.io/name: deploy-scaler
+    app.kubernetes.io/managed-by: kustomize
+  name: scaler-sample
+spec:
+  start: 9
+  end: 10
+  replicas: 2
+  deployments:
+    - name: abc
+      namespace: default
+    - name: def
+      namespace: default

@@ -1,0 +1,47 @@
+# 被 Scaler Operator 管理的目标 Deployment
+# 初始副本数为 1，Operator 会在时间窗口内把它扩到 3
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: abc
+  namespace: default
+  labels:
+    app: abc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: abc
+  template:
+    metadata:
+      labels:
+        app: abc
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: def
+  namespace: default
+  labels:
+    app: def
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: def
+  template:
+    metadata:
+      labels:
+        app: def
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
